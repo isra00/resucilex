@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1.4.4-php8.4.4-bookworm
+FROM dunglas/frankenphp:1-php8.5-bookworm
 
 RUN install-php-extensions \
 	pdo_mysql \
