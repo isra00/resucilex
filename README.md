@@ -6,7 +6,7 @@ Tech used:
  - Laravel 13
  - Stemming/POS tagging has been performed with TreeTagger 3.2.1, hunspell -s (myspell-es 1.11-14 for Spanish and hunspell-en-gb 5.1.0-1ubuntu2 for English) and manually checked.
 
-The app is developed and deployed on Apache with mod_php.
+The app is deployed on Apache with PHP-FPM.
 
 INSTALLATION
 ============
