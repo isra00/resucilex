@@ -5,6 +5,20 @@
 
     RewriteEngine On
 
+    # Ban ahrefs bot (causing a lot of useless traffic)
+    RewriteCond %{HTTP_USER_AGENT} AhrefsBot [NC]
+    RewriteRule .* - [F,L]
+
+    # Redirect /index.php/foo to /foo, so that every page has a single URL and
+    # goes through the page cache. THE_REQUEST is the original request line, so
+    # the internal rewrite to index.php below does not cause a redirect loop.
+    # TLS may be terminated by a proxy: then redirect to https straight away.
+    RewriteCond %{THE_REQUEST} \s/index\.php[/?\s]
+    RewriteCond %{HTTP:X-Forwarded-Proto} =https
+    RewriteRule ^index\.php(?:/(.*))?$ https://%{HTTP_HOST}/$1 [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/index\.php[/?\s]
+    RewriteRule ^index\.php(?:/(.*))?$ /$1 [R=301,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

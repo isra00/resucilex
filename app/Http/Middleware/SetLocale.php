@@ -15,14 +15,8 @@ class SetLocale
     public function handle(Request $request, Closure $next): Response
     {
         //Not really related to locale
-        app()->instance('absoluteUriWithoutQuery',
-            $request->getScheme() . '://' .
-                $request->getHttpHost() . strtok($request->getRequestUri(), '?')
-        );
-        app()->instance('absoluteBasePath',
-            $request->getScheme() . '://' .
-                $request->getHttpHost() . $request->getBasePath()
-        );
+        app()->instance('absoluteUriWithoutQuery', URL::current());
+        app()->instance('absoluteBasePath', URL::to('/'));
 
         // In case the endpoint has no locale (e.g. /sitemap.xml).
         if (!$request->route() || empty($request->route()->parameter('locale'))) {
